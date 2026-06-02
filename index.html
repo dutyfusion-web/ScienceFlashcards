@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQA Trilogy Science Paper 1 Flashcards</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering LaTeX formulas dynamically -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .perspective {
+            perspective: 1200px;
+        }
+
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 8px 15px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .flip-card-front {
+            background-color: white;
+            transform: rotateY(0deg);
+            border: 1px solid #e2e8f0;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            color: white;
+        }
+
+        /* Subject Specific Gradients for Back of Cards */
+        .bg-bio-back { background: linear-gradient(135deg, #059669, #10b981); }
+        .bg-chem-back { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        .bg-phys-back { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+
+        /* Custom Scrollbar */
+        .card-content-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .card-content-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .card-content-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 9999px;
+        }
+        .flip-card-back .card-content-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-overlay {
+            background-color: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white shadow-xl py-6 px-4 sticky top-0 z-40 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-2xl shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-atom text-2xl text-white animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight flex items-center gap-2">
+                        AQA Trilogy Science
+                    </h1>
+                    <p class="text-slate-400 text-xs mt-0.5 font-medium tracking-wide">COMPREHENSIVE PAPER 1 REVISION FLASHCARDS</p>
+                </div>
+            </div>
+            
+            <!-- Controls Group -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full lg:w-auto">
+                <!-- Search -->
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="search-bar" placeholder="Search keywords..." class="w-full pl-9 pr-4 py-2 bg-slate-800 border border-slate-700 rounded-full text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+                
+                <!-- Quick Statistics Mode Toggle -->
+                <button id="test-mode-btn" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-lg shadow-purple-500/20 flex items-center gap-2 whitespace-nowrap active:scale-95 transition-all">
+                    <i class="fa-solid fa-graduation-cap"></i> Start Exam Mode
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Subheader Filter Panel -->
+    <section class="bg-slate-100 border-b border-slate-200 py-4 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <!-- Subject Filters -->
+            <div class="flex flex-wrap gap-1.5" id="subject-filters">
+                <button data-subject="All" class="filter-btn active bg-slate-800 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shadow-sm">All Subjects</button>
+                <button data-subject="Biology" class="filter-btn bg-white hover:bg-slate-50 text-emerald-600 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-200 transition-all">Biology</button>
+                <button data-subject="Chemistry" class="filter-btn bg-white hover:bg-slate-50 text-red-600 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-red-200 transition-all">Chemistry</button>
+                <button data-subject="Physics" class="filter-btn bg-white hover:bg-slate-50 text-blue-600 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-blue-200 transition-all">Physics</button>
+            </div>
+
+            <!-- Tier Filters -->
+            <div class="flex items-center gap-1.5" id="tier-filters">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Tier:</span>
+                <button data-tier="All" class="tier-btn active bg-slate-800 text-white px-3 py-1 rounded-lg text-xs font-semibold transition-all">All</button>
+                <button data-tier="Foundation" class="tier-btn bg-white hover:bg-slate-50 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium border border-slate-200 transition-all">Foundation</button>
+                <button data-tier="Higher" class="tier-btn bg-white hover:bg-slate-50 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium border border-slate-200 transition-all">Higher Only</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex flex-col items-center justify-center py-10 px-4 max-w-5xl mx-auto w-full relative">
+        <!-- Live Alert Panel (Shows up if filters result in 0 cards) -->
+        <div id="no-cards-warning" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-2xl p-6 text-center max-w-md shadow-sm mb-6">
+            <i class="fa-solid fa-triangle-exclamation text-3xl text-yellow-500 mb-3"></i>
+            <h3 class="font-bold text-lg">No Cards Found</h3>
+            <p class="text-sm text-yellow-700 mt-1">Try adjusting your filters, modifying your search, or selecting "All Subjects".</p>
+        </div>
+
+        <!-- Progress Metrics -->
+        <div id="progress-container" class="w-full max-w-xl mb-4 flex flex-col gap-1.5">
+            <div class="flex justify-between items-center text-xs text-slate-500 font-semibold">
+                <span id="progress-text">Loading deck...</span>
+                <span id="score-tracker-text" class="hidden text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-star text-amber-500"></i> Score: 0/0</span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden shadow-inner">
+                <div id="progress-bar-fill" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Flip Card Structure -->
+        <div class="perspective w-full max-w-xl h-[380px] md:h-[400px] cursor-pointer group" id="flashcard-container">
+            <div class="flip-card-inner" id="flashcard-inner">
+                
+                <!-- FRONT OF CARD -->
+                <div class="flip-card-front p-6 flex flex-col justify-between">
+                    <!-- Top Ribbon -->
+                    <div class="flex justify-between items-center w-full">
+                        <span id="subject-badge" class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border">Subject</span>
+                        <div class="flex gap-1">
+                            <span id="topic-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold tracking-tight">Topic</span>
+                            <span id="tier-badge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">Higher</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Center -->
+                    <div id="question-center" class="flex-grow flex flex-col items-center justify-center my-4 overflow-y-auto card-content-scroll px-2">
+                        <div id="card-icon-container" class="w-12 h-12 shrink-0 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-circle-question text-xl text-slate-400" id="card-icon"></i>
+                        </div>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 text-center leading-snug" id="question-text">Loading Question...</h2>
+                        
+                        <!-- NEW MCQ Container for Test Mode -->
+                        <div id="mcq-options-container" class="w-full flex flex-col gap-2 mt-6 hidden"></div>
+                    </div>
+
+                    <!-- Hint / Bottom Action -->
+                    <div id="flip-hint" class="text-center text-[10px] text-slate-400 font-semibold tracking-wider flex items-center justify-center gap-1.5 uppercase border-t border-slate-100 pt-3">
+                        <i class="fa-solid fa-arrow-rotate-left animate-pulse"></i> Tap Card / Press Space to Flip
+                    </div>
+                </div>
+                
+                <!-- BACK OF CARD -->
+                <div class="flip-card-back p-6 flex flex-col justify-between bg-bio-back" id="card-back">
+                    <!-- Top Ribbon Back -->
+                    <div class="flex justify-between items-center w-full pb-3 border-b border-white/20">
+                        <span class="text-[10px] font-black tracking-widest uppercase opacity-75"><i class="fa-regular fa-lightbulb"></i> Answer Reveal</span>
+                        <span id="back-subject-badge" class="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded-md">Biology</span>
+                    </div>
+
+                    <!-- Answer Content -->
+                    <div class="flex-grow flex flex-col justify-center my-4 overflow-y-auto card-content-scroll px-2 py-1">
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-1">Question Recap:</div>
+                        <div class="text-xs italic text-white/90 leading-tight mb-4 border-l-2 border-white/40 pl-3" id="back-question-text">Question recap here...</div>
+                        
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-white/70 mb-1">Answer:</div>
+                        <div class="text-sm md:text-base font-medium leading-relaxed" id="answer-text">Answer explanation here...</div>
+                    </div>
+
+                    <!-- Bottom Action Back -->
+                    <div class="text-center text-[10px] text-white/70 font-bold tracking-wider uppercase pt-3 border-t border-white/20">
+                        Click card to flip back
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation: Study Mode -->
+        <div id="standard-nav" class="w-full max-w-xl mt-6 grid grid-cols-3 gap-3">
+            <button id="prev-btn" class="bg-white hover:bg-slate-50 text-slate-700 py-3.5 px-4 rounded-2xl shadow-sm border border-slate-200 text-xs font-bold active:scale-95 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-chevron-left text-xs"></i> Prev
+            </button>
+            <button id="shuffle-btn" class="bg-white hover:bg-slate-50 text-slate-700 py-3.5 px-4 rounded-2xl shadow-sm border border-slate-200 text-xs font-bold active:scale-95 transition-all flex items-center justify-center gap-2" title="Shuffle Deck">
+                <i class="fa-solid fa-shuffle"></i> Shuffle
+            </button>
+            <button id="next-btn" class="bg-slate-800 hover:bg-slate-700 text-white py-3.5 px-4 rounded-2xl shadow-md text-xs font-bold active:scale-95 transition-all flex items-center justify-center gap-2">
+                Next <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Navigation: Test Mode -->
+        <div id="test-nav" class="w-full max-w-xl mt-6 flex flex-col gap-3 hidden">
+            <button id="show-answer-btn" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-4 px-4 rounded-2xl shadow-md text-xs font-bold active:scale-95 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Reveal Answer
+            </button>
+            <div id="test-score-btns" class="w-full grid grid-cols-2 gap-3 hidden">
+                <button id="mark-wrong-btn" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 py-3.5 px-4 rounded-2xl text-xs font-black active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-xmark"></i> Incorrect
+                </button>
+                <button id="mark-right-btn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-3.5 px-4 rounded-2xl text-xs font-black active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> Correct
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Help Guide -->
+        <div class="mt-8 text-slate-400 text-[11px] font-medium text-center flex gap-4 justify-center items-center">
+            <span><kbd class="px-1.5 py-0.5 bg-slate-200 border border-slate-300 rounded text-[9px] text-slate-600 shadow-sm font-sans">Space</kbd> Flip</span>
+            <span><kbd class="px-1.5 py-0.5 bg-slate-200 border border-slate-300 rounded text-[9px] text-slate-600 shadow-sm font-sans">←</kbd> Prev</span>
+            <span><kbd class="px-1.5 py-0.5 bg-slate-200 border border-slate-300 rounded text-[9px] text-slate-600 shadow-sm font-sans">→</kbd> Next</span>
+        </div>
+
+        <!-- Test Results Modal Overlay -->
+        <div id="test-results-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl w-full max-w-md p-6 md:p-8 text-center shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
+                <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex shrink-0 items-center justify-center mx-auto mb-4 text-2xl shadow-inner">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Test Completed!</h2>
+                <p class="text-slate-500 text-xs mt-1 uppercase font-semibold tracking-wider">AQA Trilogy Paper 1 Practice</p>
+                
+                <!-- Score breakdown graphics -->
+                <div class="my-6 bg-slate-50 border border-slate-100 p-5 rounded-2xl shrink-0">
+                    <div class="text-4xl font-black text-slate-800" id="test-score-percentage">84%</div>
+                    <p class="text-xs text-slate-500 mt-1 font-medium" id="test-score-text">You got 21 out of 25 answers correct.</p>
+                </div>
+
+                <!-- NEW: Detailed Mistakes Breakdown -->
+                <div id="mistakes-container" class="hidden text-left mb-6 overflow-y-auto card-content-scroll border border-slate-200 rounded-xl p-3 bg-slate-50 max-h-40">
+                    <h4 class="text-xs font-bold text-slate-700 mb-2 uppercase tracking-wider border-b border-slate-200 pb-1">Review Mistakes</h4>
+                    <div id="mistakes-list" class="flex flex-col gap-3"></div>
+                </div>
+
+                <div class="flex flex-col gap-2.5 mt-auto shrink-0">
+                    <button id="retest-wrong-btn" class="w-full bg-purple-600 hover:bg-purple-500 text-white py-3 rounded-xl text-xs font-extrabold shadow-lg shadow-purple-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Practice Incorrect Cards
+                    </button>
+                    <button id="restart-test-btn" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl text-xs font-bold transition-all">
+                        Restart Entire Test
+                    </button>
+                    <button id="exit-test-btn" class="w-full border border-slate-200 text-slate-700 hover:bg-slate-50 py-3 rounded-xl text-xs font-bold transition-all">
+                        Exit to Study Deck
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script Section -->
+    <script>
+        // Database of 50 comprehensive GCSE Science Paper 1 Flashcards (AQA Trilogy)
+        const allFlashcards = [
+            // ================= BIOLOGY B1: Cell Biology =================
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Foundation",
+                question: "What is the key structural difference between a Eukaryotic cell and a Prokaryotic cell?",
+                answer: "<ul><li><b>Eukaryotic cells</b> (eukaryotes) have their genetic material (DNA) enclosed within a distinct <b>nucleus</b> (found in plant and animal cells).</li><li><b>Prokaryotic cells</b> (prokaryotes, such as bacteria) do not have a nucleus; their DNA is free in the cytoplasm in a single circular loop, and they may also have small rings of DNA called <b>plasmids</b>.</li></ul>"
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Foundation",
+                question: "Identify the functions of Mitochondria and Ribosomes within a cell.",
+                answer: "<ul><li><b>Mitochondria:</b> The site of <b>aerobic respiration</b>, which releases energy (ATP) for the cell's activities.</li><li><b>Ribosomes:</b> The site where protein synthesis occurs.</li></ul>"
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Higher",
+                question: "Explain what Osmosis is, specifying the type of membrane and direction of movement.",
+                answer: "Osmosis is the diffusion of <b>water</b> from a dilute solution (high water potential) to a concentrated solution (low water potential) through a <b>partially permeable membrane</b> down a concentration gradient."
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Higher",
+                question: "What is Active Transport and what does it require that passive transport does not?",
+                answer: "Active transport moves substances from a <b>more dilute</b> solution to a <b>more concentrated</b> solution (against a concentration gradient). This process requires <b>energy</b> from respiration."
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Foundation",
+                question: "Name three organelles found in plant cells but NOT animal cells.",
+                answer: "<ol><li><b>Chloroplasts</b> (absorb light for photosynthesis)</li><li><b>Permanent vacuole</b> (contains cell sap to keep cell rigid)</li><li><b>Cell wall</b> (made of cellulose, strengthens cell)</li></ol>"
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Higher",
+                question: "Describe the three main stages of the Cell Cycle (including Mitosis).",
+                answer: "<ol><li><b>Stage 1 (Interphase):</b> Cell grows, and increases sub-cellular structures (ribosomes, mitochondria). The DNA replicates to form two copies of each chromosome.</li><li><b>Stage 2 (Mitosis):</b> One set of chromosomes is pulled to each end of the cell, and the nucleus divides.</li><li><b>Stage 3 (Cytokinesis):</b> The cytoplasm and cell membranes divide to form two identical daughter cells.</li></ol>"
+            },
+            {
+                subject: "Biology",
+                topic: "B1: Cell Biology",
+                tier: "Foundation",
+                question: "What is a stem cell, and where are they found in adult humans?",
+                answer: "A stem cell is an <b>undifferentiated cell</b> of an organism which is capable of dividing to give rise to many more cells of the same type, and from which certain other cells can arise through differentiation. Adult stem cells are found in the <b>bone marrow</b>."
+            },
+
+            // ================= BIOLOGY B2: Organisation =================
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "How do you test for Starch, and what is a positive result?",
+                answer: "Add <b>Iodine solution</b> to the food sample. A positive result is a color change from orange-brown to <b>blue-black</b>."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "How do you test for Proteins, and what is a positive result?",
+                answer: "Add <b>Biuret reagent</b>. A positive result shows a color change from blue to <b>purple/violet</b>."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "How do you test for Reducing Sugars, and what is a positive result?",
+                answer: "Add <b>Benedict's solution</b> and heat in a water bath at $80^\\circ \\text{C}$ for 5 minutes. A positive result changes from blue to green/yellow (low concentration) or <b>brick-red</b> (high concentration)."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Higher",
+                question: "Describe the Lock and Key theory of enzyme action.",
+                answer: "The enzyme's <b>active site</b> has a specific, complementary shape to the <b>substrate</b>. The substrate fits perfectly into the active site. The chemical reaction occurs, products are released, and the enzyme remains unchanged to react again."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "Where is Amylase produced in the human body, and what does it break down?",
+                answer: "Amylase is produced in the <b>salivary glands</b>, the <b>pancreas</b>, and the <b>small intestine</b>. It breaks down starch into simple sugars (like glucose)."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "Explain the role of Bile in digestion and where it is stored.",
+                answer: "Bile is made in the liver and stored in the <b>gallbladder</b>. It is alkaline to <b>neutralize hydrochloric acid</b> from the stomach, and it <b>emulsifies fat</b> into tiny droplets to increase surface area for lipase enzymes."
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Foundation",
+                question: "Explain why the human heart is described as a 'double circulatory system'.",
+                answer: "Because blood pumps through the heart <b>twice</b> on a complete circuit: <ol><li>The right side pumps deoxygenated blood to the <b>lungs</b> to receive oxygen.</li><li>The left side pumps oxygenated blood to the rest of the <b>body</b>.</li></ol>"
+            },
+            {
+                subject: "Biology",
+                topic: "B2: Organisation",
+                tier: "Higher",
+                question: "Compare the structures and functions of Xylem and Phloem tissues.",
+                answer: "<ul><li><b>Xylem:</b> Made of dead cells forming hollow tubes strengthened by lignin; transports water and mineral ions up from roots to leaves (transpiration).</li><li><b>Phloem:</b> Made of living cells with sieve plates; transports dissolved sugars around the plant for immediate use or storage (translocation).</li></ul>"
+            },
+
+            // ================= BIOLOGY B3: Infection and Response =================
+            {
+                subject: "Biology",
+                topic: "B3: Infection & Response",
+                tier: "Foundation",
+                question: "Name the four types of pathogens.",
+                answer: "<ol><li>Bacteria</li><li>Viruses</li><li>Fungi</li><li>Protists</li></ol>"
+            },
+            {
+                subject: "Biology",
+                topic: "B3: Infection & Response",
+                tier: "Foundation",
+                question: "Describe three ways white blood cells defend the body against pathogens.",
+                answer: "<ul><li><b>Phagocytosis:</b> Engulfing and digesting pathogens.</li><li><b>Antibody production:</b> Creating specific target proteins that lock onto antigens.</li><li><b>Antitoxin production:</b> Neutralizing harmful chemical poisons produced by bacteria.</li></ul>"
+            },
+            {
+                subject: "Biology",
+                topic: "B3: Infection & Response",
+                tier: "Foundation",
+                question: "How do vaccines work to protect populations from diseases?",
+                answer: "Vaccines contain a small amount of <b>dead or inactive pathogen</b>. This triggers white blood cells to produce specific antibodies. If the live pathogen enters the body later, memory cells rapidly produce antibodies to kill it before it causes illness."
+            },
+            {
+                subject: "Biology",
+                topic: "B3: Infection & Response",
+                tier: "Foundation",
+                question: "Why can't antibiotics be used to cure viral diseases?",
+                answer: "Antibiotics are designed to kill <b>bacteria</b> by damaging bacterial cell walls or interfering with machinery. <b>Viruses</b> reproduce inside host cell interiors, meaning antibiotics cannot access or destroy them without damaging body tissues."
+            },
+
+            // ================= BIOLOGY B4: Bioenergetics =================
+            {
+                subject: "Biology",
+                topic: "B4: Bioenergetics",
+                tier: "Foundation",
+                question: "State the balanced chemical equation for Photosynthesis.",
+                answer: "$$6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{Light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$$"
+            },
+            {
+                subject: "Biology",
+                topic: "B4: Bioenergetics",
+                tier: "Higher",
+                question: "Name three limiting factors of photosynthesis.",
+                answer: "<ol><li>Light intensity</li><li>Carbon dioxide ($\\text{CO}_2$) concentration</li><li>Temperature</li></ol> (and occasionally chlorophyll concentration if diseased)."
+            },
+            {
+                subject: "Biology",
+                topic: "B4: Bioenergetics",
+                tier: "Foundation",
+                question: "What is the equation for Aerobic Respiration?",
+                answer: "$$\\text{Glucose} + \\text{Oxygen} \\rightarrow \\text{Carbon Dioxide} + \\text{Water}$$ $$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$$"
+            },
+            {
+                subject: "Biology",
+                topic: "B4: Bioenergetics",
+                tier: "Higher",
+                question: "What is the equation for Anaerobic Respiration in yeast cells (fermentation)?",
+                answer: "$$\\text{Glucose} \\rightarrow \\text{Ethanol} + \\text{Carbon Dioxide}$$"
+            },
+
+            // ================= CHEMISTRY C1: Atomic Structure & PT =================
+            {
+                subject: "Chemistry",
+                topic: "C1: Atomic Structure",
+                tier: "Foundation",
+                question: "State the relative charge and mass of a Proton, Neutron, and Electron.",
+                answer: "<table class='min-w-full text-xs text-left text-white border border-white/20 mt-2'><thead><tr class='bg-white/10'><th>Particle</th><th>Relative Charge</th><th>Relative Mass</th></tr></thead><tbody><tr class='border-b border-white/10'><td>Proton</td><td>$+1$</td><td>$1$</td></tr><tr class='border-b border-white/10'><td>Neutron</td><td>$0$ (Neutral)</td><td>$1$</td></tr><tr><td>Electron</td><td>$-1$</td><td>Very small ($1/2000$)</td></tr></tbody></table>"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C1: Atomic Structure",
+                tier: "Foundation",
+                question: "What is the definition of isotopes?",
+                answer: "Isotopes are atoms of the <b>same element</b> with the <b>same number of protons</b> (same atomic number) but a <b>different number of neutrons</b> (different mass number)."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C1: Atomic Structure",
+                tier: "Foundation",
+                question: "How did Mendeleev organize elements in his early periodic table?",
+                answer: "Mendeleev arranged elements in order of <b>atomic weight</b>, but he grouped elements with similar chemical properties together and left <b>gaps</b> for elements he predicted were undiscovered."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C1: Atomic Structure",
+                tier: "Foundation",
+                question: "Explain the trend in reactivity as you go down Group 1 (Alkali Metals).",
+                answer: "Reactivity <b>increases</b> down Group 1 because: <ul><li>The atoms get larger (more electron shells).</li><li>The outer electron is further from the nucleus, decreasing electrostatic attraction.</li><li>Therefore, the outer electron is lost more easily.</li></ul>"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C1: Atomic Structure",
+                tier: "Foundation",
+                question: "Explain the trend in reactivity as you go down Group 7 (Halogens).",
+                answer: "Reactivity <b>decreases</b> down Group 7 because: <ul><li>The atoms get larger.</li><li>There is weaker electrostatic attraction between the positive nucleus and incoming electrons.</li><li>Therefore, it is harder to attract and gain an extra electron.</li></ul>"
+            },
+
+            // ================= CHEMISTRY C2: Bonding and Structure =================
+            {
+                subject: "Chemistry",
+                topic: "C2: Bonding & Matter",
+                tier: "Foundation",
+                question: "Describe Ionic Bonding.",
+                answer: "Ionic bonding occurs between a <b>metal and a non-metal</b>. Electrons are transferred from metal atoms (forming positive cations) to non-metal atoms (forming negative anions) due to electrostatic attractions."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C2: Bonding & Matter",
+                tier: "Foundation",
+                question: "Describe Covalent Bonding.",
+                answer: "Covalent bonding occurs between <b>non-metals</b>. Atoms share pairs of electrons to achieve stable outer shell configurations."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C2: Bonding & Matter",
+                tier: "Foundation",
+                question: "Explain why giant ionic lattices have high melting and boiling points.",
+                answer: "They have strong <b>electrostatic forces of attraction</b> operating in all directions between oppositely charged ions, which require large amounts of heat energy to overcome."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C2: Bonding & Matter",
+                tier: "Foundation",
+                question: "Why can Graphite conduct electricity, whereas Diamond cannot?",
+                answer: "<ul><li><b>Graphite:</b> Each carbon is bonded to only 3 others, leaving 1 <b>delocalized electron</b> per atom that can move and carry charge.</li><li><b>Diamond:</b> Each carbon is bonded to 4 others in a rigid tetrahedral structure; no free or delocalized electrons exist.</li></ul>"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C2: Bonding & Matter",
+                tier: "Foundation",
+                question: "Why do metals conduct heat and electricity so easily?",
+                answer: "Metals consist of giant structures of atoms arranged in regular layers, surrounded by a shared 'sea' of <b>delocalized electrons</b> that are free to move throughout the structure and transfer energy."
+            },
+
+            // ================= CHEMISTRY C3: Quantitative Chemistry =================
+            {
+                subject: "Chemistry",
+                topic: "C3: Quantitative",
+                tier: "Foundation",
+                question: "State the law of conservation of mass.",
+                answer: "The law states that no atoms are lost or made during a chemical reaction. Therefore, the total mass of the <b>products</b> equals the total mass of the <b>reactants</b>."
+            },
+            {
+                subject: "Chemistry",
+                topic: "C3: Quantitative",
+                tier: "Higher",
+                question: "What is the formula to calculate the number of moles in a given mass?",
+                answer: "$$\\text{Number of Moles } (n) = \\frac{\\text{Mass in grams } (m)}{\\text{Relative formula mass } (M_r)}$$"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C3: Quantitative",
+                tier: "Higher",
+                question: "What value is Avogadro's constant?",
+                answer: "$$6.02 \\times 10^{23} \\text{ particles per mole}$$"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C3: Quantitative",
+                tier: "Foundation",
+                question: "What is the formula for calculating concentration of a solution?",
+                answer: "$$\\text{Concentration } (g/dm^3) = \\frac{\\text{Mass } (g)}{\\text{Volume } (dm^3)}$$ or $$\\text{Concentration } (mol/dm^3) = \\frac{\\text{Moles } (mol)}{\\text{Volume } (dm^3)}$$"
+            },
+
+            // ================= CHEMISTRY C4: Chemical Changes =================
+            {
+                subject: "Chemistry",
+                topic: "C4: Chemical Changes",
+                tier: "Foundation",
+                question: "What are the products of reacting a metal with an acid?",
+                answer: "$$\\text{Metal} + \\text{Acid} \\rightarrow \\text{Salt} + \\text{Hydrogen}$$"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C4: Chemical Changes",
+                tier: "Foundation",
+                question: "What is a neutralization reaction? (State the ionic equation)",
+                answer: "A reaction between an acid and alkali to produce water. Ionic equation: $$\\text{H}^+(aq) + \\text{OH}^-(aq) \\rightarrow \\text{H}_2\\text{O}(l)$$"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C4: Chemical Changes",
+                tier: "Higher",
+                question: "In terms of electrons, define Oxidation and Reduction.",
+                answer: "Remember <b>OIL RIG</b>: <ul><li><b>O</b>xidation <b>I</b>s <b>L</b>oss of electrons</li><li><b>R</b>eduction <b>I</b>s <b>G</b>ain of electrons</li></ul>"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C4: Chemical Changes",
+                tier: "Higher",
+                question: "Why must aluminum oxide be dissolved in molten cryolite before electrolysis?",
+                answer: "Aluminum oxide has an extremely high melting point ($>2000^\\circ\\text{C}$). Dissolving it in <b>cryolite</b> lowers the melting point, saving energy and reducing operational costs."
+            },
+
+            // ================= CHEMISTRY C5: Energy Changes =================
+            {
+                subject: "Chemistry",
+                topic: "C5: Energy Changes",
+                tier: "Foundation",
+                question: "Contrast Exothermic and Endothermic reactions.",
+                answer: "<ul><li><b>Exothermic:</b> Transfers energy to the surroundings, causing temperature to <b>rise</b> (e.g., combustion).</li><li><b>Endothermic:</b> Takes in energy from the surroundings, causing temperature to <b>fall</b> (e.g., thermal decomposition).</li></ul>"
+            },
+            {
+                subject: "Chemistry",
+                topic: "C5: Energy Changes",
+                tier: "Higher",
+                question: "Explain bond energy calculations in terms of breaking and making chemical bonds.",
+                answer: "<ul><li>Breaking bonds is <b>endothermic</b> (requires energy).</li><li>Making bonds is <b>exothermic</b> (releases energy).</li><li>$\\text{Energy Change} = \\sum \\text{Bonds Broken} - \\sum \\text{Bonds Made}$. If negative, the reaction is exothermic.</li></ul>"
+            },
+
+            // ================= PHYSICS P1: Energy =================
+            {
+                subject: "Physics",
+                topic: "P1: Energy",
+                tier: "Foundation",
+                question: "What is the equation for Kinetic Energy ($E_k$)?",
+                answer: "$$E_k = \\frac{1}{2} m v^2$$ <ul><li>$E_k$: Kinetic Energy in Joules ($J$)</li><li>$m$: Mass in kilograms ($kg$)</li><li>$v$: Speed in meters/second ($m/s$)</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P1: Energy",
+                tier: "Foundation",
+                question: "What is the equation for Gravitational Potential Energy ($E_p$)?",
+                answer: "$$E_p = m g h$$ <ul><li>$E_p$: Gravitational Potential Energy ($J$)</li><li>$m$: Mass ($kg$)</li><li>$g$: Gravitational field strength ($N/kg$)</li><li>$h$: Height ($m$)</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P1: Energy",
+                tier: "Foundation",
+                question: "Give the two equations used to calculate Power ($P$).",
+                answer: "$$P = \\frac{E}{t} \\quad \\text{and} \\quad P = \\frac{W}{t}$$ <ul><li>$P$: Power in Watts ($W$)</li><li>$E$: Energy transferred ($J$)</li><li>$W$: Work done ($J$)</li><li>$t$: Time in seconds ($s$)</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P1: Energy",
+                tier: "Foundation",
+                question: "How do you calculate energy Efficiency?",
+                answer: "$$\\text{Efficiency} = \\frac{\\text{Useful output energy transfer}}{\\text{Total input energy transfer}}$$ or $$\\text{Efficiency} = \\frac{\\text{Useful power output}}{\\text{Total power input}}$$"
+            },
+
+            // ================= PHYSICS P2: Electricity =================
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "What is the equation relating Charge, Current, and Time?",
+                answer: "$$Q = I t$$ <ul><li>$Q$: Charge flow in Coulombs ($C$)</li><li>$I$: Current in Amperes ($A$)</li><li>$t$: Time in seconds ($s$)</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "Give the equation linking Potential Difference, Current, and Resistance (Ohm's Law).",
+                answer: "$$V = I R$$ <ul><li>$V$: Potential Difference in Volts ($V$)</li><li>$I$: Current in Amperes ($A$)</li><li>$R$: Resistance in Ohms ($\\Omega$)</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "Describe the behavior of Current and Potential Difference in Series circuits.",
+                answer: "<ul><li><b>Current</b> is the <b>same</b> through each component.</li><li>The total <b>potential difference</b> of the power supply is <b>shared</b> between the components.</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "Describe the behavior of Current and Potential Difference in Parallel circuits.",
+                answer: "<ul><li>The total <b>current</b> is the sum of currents in individual branches.</li><li>The <b>potential difference</b> across each branch is the <b>same</b>.</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "What is the voltage and frequency of the UK mains electricity supply?",
+                answer: "The UK mains supply is an alternating current (AC) with a voltage of approximately <b>$230\\text{ V}$</b> and a frequency of <b>$50\\text{ Hz}$</b>."
+            },
+            {
+                subject: "Physics",
+                topic: "P2: Electricity",
+                tier: "Foundation",
+                question: "Identify the three wires in a standard UK plug by their colors and functions.",
+                answer: "<ul><li><b>Live wire (Brown):</b> Carries the alternating potential difference from the supply ($230\\text{ V}$).</li><li><b>Neutral wire (Blue):</b> Completes the circuit ($0\\text{ V}$).</li><li><b>Earth wire (Green and Yellow stripes):</b> Safety wire to stop appliance metal casing becoming live ($0\\text{ V}$).</li></ul>"
+            },
+
+            // ================= PHYSICS P3: Particle Model =================
+            {
+                subject: "Physics",
+                topic: "P3: Particle Model",
+                tier: "Foundation",
+                question: "What is the formula for Density ($\\rho$)?",
+                answer: "$$\\rho = \\frac{m}{V}$$ <ul><li>$\\rho$: Density in $kg/m^3$ (or $g/cm^3$)</li><li>$m$: Mass in $kg$</li><li>$V$: Volume in $m^3$</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P3: Particle Model",
+                tier: "Foundation",
+                question: "Define Specific Heat Capacity.",
+                answer: "Specific Heat Capacity is the amount of energy required to raise the temperature of <b>$1\\text{ kg}$</b> of a substance by <b>$1^\\circ\\text{C}$</b>."
+            },
+            {
+                subject: "Physics",
+                topic: "P3: Particle Model",
+                tier: "Higher",
+                question: "Define Specific Latent Heat.",
+                answer: "Specific Latent Heat is the energy needed to change the state of <b>$1\\text{ kg}$</b> of a substance <b>with no change in temperature</b> (e.g., fusion or vaporization)."
+            },
+
+            // ================= PHYSICS P4: Atomic Structure =================
+            {
+                subject: "Physics",
+                topic: "P4: Atomic Structure",
+                tier: "Foundation",
+                question: "How did the Rutherford alpha particle scattering experiment disprove the 'Plum Pudding' model?",
+                answer: "Alpha particles were fired at thin gold foil: <ul><li>Most passed straight through (proving atoms are mostly empty space).</li><li>A small fraction were deflected/rebounded (proving existence of a small, dense, <b>positively charged nucleus</b>).</li></ul>"
+            },
+            {
+                subject: "Physics",
+                topic: "P4: Atomic Structure",
+                tier: "Foundation",
+                question: "List the 3 main nuclear radiations and state what stops them.",
+                answer: "<ol><li><b>Alpha ($\\alpha$):</b> Highly ionizing; stopped by a single sheet of paper or a few cm of air.</li><li><b>Beta ($\\beta$):</b> Moderately ionizing; stopped by a thin sheet of aluminum (e.g., 5mm).</li><li><b>Gamma ($\\gamma$):</b> Weakly ionizing; reduced by thick lead or meters of concrete.</li></ol>"
+            },
+            {
+                subject: "Physics",
+                topic: "P4: Atomic Structure",
+                tier: "Foundation",
+                question: "What is the definition of Half-Life?",
+                answer: "The half-life of a radioactive isotope is: <ul><li>The time it takes for the number of nuclei of the isotope in a sample to <b>halve</b>.</li><li>OR: the time it takes for the count rate (activity) from a sample to fall to half its initial level.</li></ul>"
+            }
+        ];
+
+        // App States
+        let currentDeck = [...allFlashcards];
+        let filteredDeck = [...allFlashcards];
+        let currentIndex = 0;
+        let isFlipped = false;
+        
+        let isTestMode = false;
+        let testResponses = []; // Stores objects: { index: Number, correct: Boolean }
+        let isRetestingWrongsOnly = false;
+        let incorrectCardsIndexPool = []; // For practicing wrong cards
+
+        // Elements
+        const flashcardContainer = document.getElementById('flashcard-container');
+        const flashcardInner = document.getElementById('flashcard-inner');
+        const questionText = document.getElementById('question-text');
+        const backQuestionText = document.getElementById('back-question-text');
+        const answerText = document.getElementById('answer-text');
+        
+        const subjectBadge = document.getElementById('subject-badge');
+        const backSubjectBadge = document.getElementById('back-subject-badge');
+        const topicBadge = document.getElementById('topic-badge');
+        const tierBadge = document.getElementById('tier-badge');
+        const cardBack = document.getElementById('card-back');
+        const cardIcon = document.getElementById('card-icon');
+        const cardIconContainer = document.getElementById('card-icon-container');
+        const questionCenter = document.getElementById('question-center');
+        const mcqContainer = document.getElementById('mcq-options-container');
+        const flipHint = document.getElementById('flip-hint');
+        
+        const progressText = document.getElementById('progress-text');
+        const progressBarFill = document.getElementById('progress-bar-fill');
+        const scoreTrackerText = document.getElementById('score-tracker-text');
+        
+        const standardNav = document.getElementById('standard-nav');
+        const testNav = document.getElementById('test-nav');
+        const showAnswerBtn = document.getElementById('show-answer-btn');
+        const testScoreBtns = document.getElementById('test-score-btns');
+        const markWrongBtn = document.getElementById('mark-wrong-btn');
+        const markRightBtn = document.getElementById('mark-right-btn');
+        const testModeBtn = document.getElementById('test-mode-btn');
+        
+        const testResultsModal = document.getElementById('test-results-modal');
+        const testScorePercentage = document.getElementById('test-score-percentage');
+        const testScoreText = document.getElementById('test-score-text');
+        const retestWrongBtn = document.getElementById('retest-wrong-btn');
+        const restartTestBtn = document.getElementById('restart-test-btn');
+        const exitTestBtn = document.getElementById('exit-test-btn');
+        
+        const noCardsWarning = document.getElementById('no-cards-warning');
+        const searchBar = document.getElementById('search-bar');
+
+        // Color Maps
+        const subjectThemeColors = {
+            "Biology": "border-emerald-500 text-emerald-600 bg-emerald-50",
+            "Chemistry": "border-red-500 text-red-600 bg-red-50",
+            "Physics": "border-blue-500 text-blue-600 bg-blue-50"
+        };
+        const subjectBackGradients = {
+            "Biology": "bg-bio-back",
+            "Chemistry": "bg-chem-back",
+            "Physics": "bg-phys-back"
+        };
+        const subjectIcons = {
+            "Biology": "fa-solid fa-dna text-emerald-500",
+            "Chemistry": "fa-solid fa-flask-vial text-red-500",
+            "Physics": "fa-solid fa-bolt text-blue-500"
+        };
+
+        // Initialize App
+        function init() {
+            filterAndRender();
+            setupEventListeners();
+        }
+
+        // Filter and Render control
+        function filterAndRender() {
+            const activeSubject = document.querySelector('#subject-filters .filter-btn.active').dataset.subject;
+            const activeTier = document.querySelector('#tier-filters .tier-btn.active').dataset.tier;
+            const searchQuery = searchBar.value.toLowerCase().trim();
+
+            if (isRetestingWrongsOnly) {
+                // If retesting wrong ones, work off incorrect pool
+                filteredDeck = incorrectCardsIndexPool;
+            } else {
+                // Filter main allFlashcards array
+                filteredDeck = allFlashcards.filter(card => {
+                    const subjectMatch = (activeSubject === "All" || card.subject === activeSubject);
+                    const tierMatch = (activeTier === "All" || card.tier === activeTier);
+                    
+                    const queryMatch = !searchQuery || 
+                                       card.question.toLowerCase().includes(searchQuery) || 
+                                       card.answer.toLowerCase().includes(searchQuery) ||
+                                       card.topic.toLowerCase().includes(searchQuery);
+                    
+                    return subjectMatch && tierMatch && queryMatch;
+                });
+            }
+
+            currentDeck = [...filteredDeck];
+            currentIndex = 0;
+            
+            // Check empty state
+            if (currentDeck.length === 0) {
+                flashcardContainer.classList.add('hidden');
+                document.getElementById('progress-container').classList.add('hidden');
+                standardNav.classList.add('hidden');
+                testNav.classList.add('hidden');
+                noCardsWarning.classList.remove('hidden');
+            } else {
+                flashcardContainer.classList.remove('hidden');
+                document.getElementById('progress-container').classList.remove('hidden');
+                noCardsWarning.classList.add('hidden');
+                
+                if (isTestMode) {
+                    standardNav.classList.add('hidden');
+                    testNav.classList.add('hidden'); // Keep hidden since MCQ buttons replace navigation
+                    resetTestState();
+                } else {
+                    standardNav.classList.remove('hidden');
+                    testNav.classList.add('hidden');
+                    scoreTrackerText.classList.add('hidden');
+                }
+                
+                renderCard();
+            }
+        }
+
+        // Render card content on-screen
+        function renderCard() {
+            // Unflip first if currently flipped, to prevent showing answer on new card
+            if (isFlipped) {
+                isFlipped = false;
+                flashcardContainer.classList.remove('is-flipped');
+            }
+
+            const card = currentDeck[currentIndex];
+            
+            // Card details
+            questionText.textContent = card.question;
+            backQuestionText.textContent = card.question;
+            answerText.innerHTML = card.answer;
+            
+            // Subcategory, subject and tier styling
+            topicBadge.textContent = card.topic;
+            subjectBadge.textContent = card.subject;
+            backSubjectBadge.textContent = card.subject;
+            
+            // Styles
+            subjectBadge.className = `px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${subjectThemeColors[card.subject]}`;
+            cardBack.className = `flip-card-back p-6 flex flex-col justify-between ${subjectBackGradients[card.subject]}`;
+            cardIcon.className = `text-2xl ${subjectIcons[card.subject] || "fa-solid fa-circle-question text-slate-400"}`;
+            
+            if (card.tier === 'Higher') {
+                tierBadge.classList.remove('hidden');
+            } else {
+                tierBadge.classList.add('hidden');
+            }
+
+            // Progress Bar & Texts
+            const currentNumber = currentIndex + 1;
+            const total = currentDeck.length;
+            progressText.textContent = isRetestingWrongsOnly 
+                ? `Practicing Weak Areas: ${currentNumber} of ${total}`
+                : `Card ${currentNumber} of ${total}`;
+            
+            const progressPercent = (currentNumber / total) * 100;
+            progressBarFill.style.width = `${progressPercent}%`;
+
+            // Setup buttons visibility in Test mode
+            if (isTestMode) {
+                // Adjust layout for quiz options to prevent scroll clipping
+                questionCenter.classList.remove('justify-center');
+                questionCenter.classList.add('justify-start');
+                cardIconContainer.classList.add('hidden');
+
+                flipHint.classList.add('hidden');
+                mcqContainer.classList.remove('hidden');
+                mcqContainer.innerHTML = ''; // Clear previous options
+                
+                // Generate 1 correct and 3 random incorrect answers
+                let options = [card.answer];
+                let wrongPool = allFlashcards.filter(c => c.answer !== card.answer);
+                wrongPool = shuffle(wrongPool);
+                options.push(wrongPool[0].answer, wrongPool[1].answer, wrongPool[2].answer);
+                options = shuffle(options);
+                
+                options.forEach(opt => {
+                    const btn = document.createElement('div');
+                    btn.className = 'w-full text-left text-[11px] md:text-xs p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer shadow-sm transition-all text-slate-700';
+                    btn.innerHTML = `<div class="max-h-24 overflow-y-auto card-content-scroll pr-1">${opt}</div>`;
+                    btn.onclick = (e) => {
+                        e.stopPropagation(); // Prevent card flip
+                        handleMCQClick(btn, opt === card.answer, card.answer);
+                    };
+                    mcqContainer.appendChild(btn);
+                });
+            } else {
+                // Return to clean centered flashcard study layout
+                questionCenter.classList.add('justify-center');
+                questionCenter.classList.remove('justify-start');
+                cardIconContainer.classList.remove('hidden');
+
+                flipHint.classList.remove('hidden');
+                mcqContainer.classList.add('hidden');
+            }
+
+            // Re-render MathJax
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Flip mechanism
+        function flipCard() {
+            if (isTestMode) return; // Prevent flipping in exam mode
+            
+            isFlipped = !isFlipped;
+            flashcardContainer.classList.toggle('is-flipped', isFlipped);
+        }
+
+        // Test Mode Handlers
+        function handleMCQClick(selectedBtn, isCorrect, correctAnswer) {
+            // Disable all buttons and show colors
+            const buttons = mcqContainer.querySelectorAll('div > div');
+            
+            mcqContainer.querySelectorAll('.cursor-pointer').forEach(b => {
+                b.onclick = null;
+                b.classList.remove('hover:bg-slate-50', 'cursor-pointer');
+                
+                const btnContent = b.querySelector('div').innerHTML;
+                if (btnContent === correctAnswer) {
+                    b.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800', 'shadow-md');
+                } else if (b === selectedBtn && !isCorrect) {
+                    b.classList.add('bg-red-50', 'border-red-400', 'text-red-800');
+                } else {
+                    b.classList.add('opacity-40');
+                }
+            });
+            
+            // Advance to next after short delay
+            setTimeout(() => {
+                markAnswer(isCorrect);
+            }, 1500);
+        }
+
+        function resetTestState() {
+            testResponses = [];
+            scoreTrackerText.textContent = `Score: 0 / ${currentDeck.length}`;
+            scoreTrackerText.classList.remove('hidden');
+        }
+
+        function toggleTestMode() {
+            isTestMode = !isTestMode;
+            isRetestingWrongsOnly = false; // reset retest pool
+
+            if (isTestMode) {
+                testModeBtn.innerHTML = `<i class="fa-solid fa-arrow-right-from-bracket"></i> Exit Exam Mode`;
+                testModeBtn.className = "bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2 whitespace-nowrap active:scale-95 transition-all";
+                // Shuffle current filtered deck for testing
+                currentDeck = shuffle([...filteredDeck]);
+                currentIndex = 0;
+                resetTestState();
+            } else {
+                testModeBtn.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> Start Exam Mode`;
+                testModeBtn.className = "bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-full text-xs font-bold shadow-lg shadow-purple-500/20 flex items-center gap-2 whitespace-nowrap active:scale-95 transition-all";
+                filterAndRender();
+            }
+            
+            filterAndRender();
+        }
+
+        function markAnswer(isCorrect) {
+            testResponses.push({ card: currentDeck[currentIndex], correct: isCorrect });
+            
+            // Calculate running score
+            const correctCount = testResponses.filter(r => r.correct).length;
+            scoreTrackerText.innerHTML = `<i class="fa-solid fa-star text-amber-500"></i> Score: ${correctCount} / ${testResponses.length}`;
+
+            // Check if test completed
+            if (currentIndex >= currentDeck.length - 1) {
+                showTestResults();
+            } else {
+                currentIndex++;
+                renderCard();
+            }
+        }
+
+        function showTestResults() {
+            const total = testResponses.length;
+            const correct = testResponses.filter(r => r.correct).length;
+            const percent = Math.round((correct / total) * 100) || 0;
+            
+            testScorePercentage.textContent = `${percent}%`;
+            testScoreText.textContent = `You answered ${correct} out of ${total} correctly.`;
+            
+            // Filter out wrong answers
+            const wrongAnswers = testResponses.filter(r => !r.correct).map(r => r.card);
+            
+            const mistakesContainer = document.getElementById('mistakes-container');
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = '';
+            
+            if (wrongAnswers.length > 0) {
+                retestWrongBtn.classList.remove('hidden');
+                mistakesContainer.classList.remove('hidden');
+                incorrectCardsIndexPool = wrongAnswers;
+                
+                // Populate mistakes list
+                wrongAnswers.forEach(card => {
+                    const item = document.createElement('div');
+                    item.className = 'text-[10px] md:text-xs text-slate-600 border-l-2 border-red-400 pl-2 bg-white p-2 rounded shadow-sm';
+                    // Strip HTML tags from answer so it fits nicely in the summary box
+                    const cleanAnswer = card.answer.replace(/<\/?[^>]+(>|$)/g, " ");
+                    item.innerHTML = `<strong class="text-slate-800 block mb-1">${card.question}</strong><span class="text-emerald-700 font-medium">Correct Answer:</span> <span class="text-slate-600">${cleanAnswer}</span>`;
+                    mistakesList.appendChild(item);
+                });
+            } else {
+                retestWrongBtn.classList.add('hidden');
+                mistakesContainer.classList.add('hidden');
+                incorrectCardsIndexPool = [];
+            }
+
+            testResultsModal.classList.remove('hidden');
+            
+            // Render MathJax formulas inside the new mistakes list
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([mistakesList]);
+            }
+        }
+
+        // Shuffle Utility
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Card Click Flip
+            flashcardContainer.addEventListener('click', flipCard);
+
+            // Manual Next/Prev Button Studie Mode
+            document.getElementById('next-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentDeck.length <= 1) return;
+                currentIndex = (currentIndex + 1) % currentDeck.length;
+                renderCard();
+            });
+
+            document.getElementById('prev-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentDeck.length <= 1) return;
+                currentIndex = (currentIndex - 1 + currentDeck.length) % currentDeck.length;
+                renderCard();
+            });
+
+            document.getElementById('shuffle-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentDeck.length <= 1) return;
+                currentDeck = shuffle([...currentDeck]);
+                currentIndex = 0;
+                renderCard();
+            });
+
+            // Filters
+            document.querySelectorAll('#subject-filters .filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#subject-filters .filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-slate-800', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600');
+                    });
+                    
+                    btn.classList.add('active', 'bg-slate-800', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-600');
+                    isRetestingWrongsOnly = false;
+                    filterAndRender();
+                });
+            });
+
+            document.querySelectorAll('#tier-filters .tier-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#tier-filters .tier-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-slate-800', 'text-white');
+                        b.classList.add('bg-white');
+                    });
+                    
+                    btn.classList.add('active', 'bg-slate-800', 'text-white');
+                    btn.classList.remove('bg-white');
+                    isRetestingWrongsOnly = false;
+                    filterAndRender();
+                });
+            });
+
+            // Search input listener
+            searchBar.addEventListener('input', () => {
+                isRetestingWrongsOnly = false;
+                filterAndRender();
+            });
+
+            // Test Mode Actions
+            testModeBtn.addEventListener('click', toggleTestMode);
+            showAnswerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                flipCard();
+            });
+            
+            markWrongBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                markAnswer(false);
+            });
+            markRightBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                markAnswer(true);
+            });
+
+            // Modal Actions
+            restartTestBtn.addEventListener('click', () => {
+                testResultsModal.classList.add('hidden');
+                isRetestingWrongsOnly = false;
+                currentDeck = shuffle([...filteredDeck]);
+                currentIndex = 0;
+                resetTestState();
+                renderCard();
+            });
+
+            retestWrongBtn.addEventListener('click', () => {
+                testResultsModal.classList.add('hidden');
+                isRetestingWrongsOnly = true;
+                currentDeck = shuffle([...incorrectCardsIndexPool]);
+                currentIndex = 0;
+                resetTestState();
+                renderCard();
+            });
+
+            exitTestBtn.addEventListener('click', () => {
+                testResultsModal.classList.add('hidden');
+                toggleTestMode();
+            });
+
+            // Keyboard Shortcuts
+            window.addEventListener('keydown', (e) => {
+                if (document.activeElement === searchBar) return; // Ignore if typing in search
+
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    e.preventDefault();
+                    if (!isTestMode) flipCard();
+                } else if (e.code === 'ArrowRight') {
+                    e.preventDefault();
+                    if (!isTestMode) {
+                        if (currentDeck.length <= 1) return;
+                        currentIndex = (currentIndex + 1) % currentDeck.length;
+                        renderCard();
+                    }
+                } else if (e.code === 'ArrowLeft') {
+                    e.preventDefault();
+                    if (!isTestMode) {
+                        if (currentDeck.length <= 1) return;
+                        currentIndex = (currentIndex - 1 + currentDeck.length) % currentDeck.length;
+                        renderCard();
+                    }
+                }
+            });
+        }
+
+        // Run Onload
+        window.onload = init;
+    </script>
+</body>
+</html>
